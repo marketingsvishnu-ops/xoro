@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102f3a">
+<title>COASTLINE ATHLETICS | Premium Sports Club</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --coral:#ff705e;--blue:#164e63;--deep:#102f3a;--ocean:#d9edf0;
+  --sand:#f8f3e9;--ink:#18313a;--green:#367b62;--gold:#e9b957;
+  --shadow:0 24px 65px rgba(16,47,58,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--ink);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+nav{display:flex;align-items:center;justify-content:space-between;padding:19px 5%;background:rgba(248,243,233,.9);position:sticky;top:0;z-index:100;backdrop-filter:blur(16px);border-bottom:1px solid #164e6310}
+.logo{font:800 22px Manrope;letter-spacing:-1px}.logo span{color:var(--coral)}
+.nav-links{display:flex;gap:23px;align-items:center;font-size:13px;font-weight:800}
+.nav-links a{transition:.2s}.nav-links a:hover{color:var(--coral)}
+.nav-btn,.btn{display:inline-block;background:var(--coral);color:white;padding:13px 22px;border:0;border-radius:50px;font-weight:800;transition:.25s;box-shadow:0 10px 24px #ff705e35}
+.nav-btn:hover,.btn:hover{background:var(--blue);transform:translateY(-3px);box-shadow:0 15px 30px #164e6330}
+.menu-toggle{display:none;background:none;border:0;font-size:27px;color:var(--blue)}
+.hero{min-height:690px;background:radial-gradient(circle at 75% 45%,#c8e7e9 0,#d9edf0 37%,#e9f4f1 100%);position:relative;overflow:hidden;display:flex;align-items:center;isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;z-index:-1}
+.hero:before{width:650px;height:650px;background:#b9dce1;right:-180px;top:15px;filter:blur(1px)}
+.hero:after{width:240px;height:240px;border:1px solid #ffffffa8;right:38%;top:-110px}
+.hero-content{position:relative;z-index:3;width:55%;padding:95px 0}
+.eyebrow{color:var(--coral);font-size:11px;font-weight:800;letter-spacing:3px;margin-bottom:18px;text-transform:uppercase}
+h1{font:800 clamp(48px,7vw,86px)/.98 Manrope;color:var(--blue);letter-spacing:-5px;margin-bottom:25px}
+h1 span{color:var(--coral)}
+.hero-content p{font-size:17px;line-height:1.8;color:#42616a;max-width:480px;margin-bottom:30px}
+.hero-scene{position:absolute;right:5%;top:50%;width:min(48vw,550px);height:500px;transform:translateY(-50%);perspective:1000px;z-index:2}
+.scene-glow{position:absolute;width:360px;height:360px;border-radius:50%;background:#ffb49e;filter:blur(45px);opacity:.5;left:95px;top:80px}
+.orbit{position:absolute;inset:35px 10px;border:1px solid #ffffffa8;border-radius:50%;transform:rotateX(68deg) rotateZ(-22deg);animation:orbit 18s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:white;box-shadow:0 0 22px #fff;top:50%;left:-6px}
+.orbit:after{left:auto;right:-6px;background:var(--coral)}
+.trophy{position:absolute;left:50%;top:48%;width:255px;height:280px;transform:translate(-50%,-50%) rotateY(-18deg) rotateX(8deg);transform-style:preserve-3d;filter:drop-shadow(25px 35px 22px #164e6335);animation:float 5s ease-in-out infinite}
+.trophy-cup{position:absolute;left:52px;top:15px;width:150px;height:155px;background:linear-gradient(110deg,#fff0bd 0%,#e9b957 20%,#fff0b5 42%,#b77c2c 70%,#f8d77c 100%);clip-path:polygon(0 0,100% 0,91% 55%,75% 80%,25% 80%,9% 55%);border-radius:15px;box-shadow:inset -14px 0 20px #875b2530;transform:translateZ(25px)}
+.trophy-cup:before{content:"";position:absolute;inset:13px 18px auto;height:95px;border:5px solid #fff4ca;border-top:0;border-radius:0 0 45% 45%;opacity:.8}
+.trophy-handle{position:absolute;top:35px;width:75px;height:90px;border:17px solid #d79b42;border-radius:50%;z-index:-1}
+.trophy-handle.left{left:0;transform:rotate(-18deg)}.trophy-handle.right{right:0;transform:rotate(18deg)}
+.trophy-stem{position:absolute;left:112px;top:160px;width:32px;height:55px;background:linear-gradient(90deg,#a86f2d,#ffe5a0,#c28a39);transform:translateZ(10px)}
+.trophy-base{position:absolute;left:75px;top:208px;width:105px;height:27px;background:linear-gradient(90deg,#8d5d29,#f2cf75,#a76e2d);border-radius:5px;transform:rotateX(12deg) translateZ(18px)}
+.trophy-base:after{content:"";position:absolute;left:-18px;right:-18px;bottom:-15px;height:15px;background:linear-gradient(90deg,#875a2b,#f7d98c,#99652d);border-radius:4px}
+.floating-label{position:absolute;padding:13px 17px;background:#ffffffd9;backdrop-filter:blur(12px);border:1px solid #fff;border-radius:16px;box-shadow:var(--shadow);font-size:12px;font-weight:800;color:var(--blue)}
+.label-one{top:85px;right:5px;transform:rotate(7deg);animation:float 5s 1s ease-in-out infinite}
+.label-two{bottom:65px;left:0;transform:rotate(-7deg);animation:float 5s .5s ease-in-out infinite}
+.hero-bubble{position:absolute;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#fff,#83c9d1);box-shadow:inset -5px -5px 9px #164e6320,0 12px 25px #164e6320;animation:float 6s ease-in-out infinite}
+.bubble-a{top:65px;left:75px}.bubble-b{right:65px;bottom:35px;width:15px;height:15px;animation-delay:1s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -15px}}
+@keyframes orbit{to{transform:rotateX(68deg) rotateZ(338deg)}}
+.stats{background:var(--blue);color:white;padding:35px 5%}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat strong{display:block;font:800 34px Manrope}.stat small{color:#b9dce1;font-size:11px;letter-spacing:1px}
+section{padding:90px 0}
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading h2{font:800 clamp(32px,5vw,50px) Manrope;color:var(--blue);letter-spacing:-2px;margin-bottom:12px}
+.section-heading p{color:#71848a;line-height:1.7}
+.programs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.program-card{background:linear-gradient(145deg,#fff,#fdfbf7);padding:30px;border-radius:22px;border:1px solid #e9e3d9;transition:transform .35s,box-shadow .35s;transform-style:preserve-3d;box-shadow:0 8px 20px #18313a08}
+.program-card:hover{transform:perspective(900px) rotateX(5deg) rotateY(-5deg) translateY(-9px);box-shadow:0 25px 45px #18313a18}
+.program-icon{width:62px;height:62px;border-radius:18px;background:linear-gradient(145deg,#e9f8f8,#b9dce1);display:grid;place-items:center;font-size:29px;margin-bottom:22px;box-shadow:7px 8px 0 #164e6310;transform:translateZ(25px)}
+.program-card h3{font:800 21px Manrope;margin-bottom:12px;transform:translateZ(15px)}
+.program-card p{font-size:14px;color:#71848a;line-height:1.8;margin-bottom:20px}
+.learn{color:var(--coral);font-size:13px;font-weight:800}
+.sports{background:#e9f1ed}
+.sports-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.sport-card{min-height:450px;border-radius:25px;padding:35px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;color:white;isolation:isolate;box-shadow:var(--shadow);transition:transform .4s}
+.sport-card:hover{transform:translateY(-8px) scale(1.01)}
+.swimming{background:linear-gradient(180deg,#164e6360,#103d57ee),radial-gradient(circle at 75% 25%,#72d2df,#164e63 70%)}
+.cricket{background:linear-gradient(180deg,#285e4160,#153c2dee),radial-gradient(circle at 75% 25%,#9ac66f,#285e41 70%)}
+.sport-card:before{position:absolute;right:20px;top:10px;font-size:145px;opacity:.25;filter:drop-shadow(0 10px 20px #0002);z-index:-1;transition:transform .5s}
+.sport-card:hover:before{transform:translateY(-15px) rotate(-9deg) scale(1.08)}
+.swimming:before{content:"🏊"}.cricket:before{content:"🏏"}
+.sport-card h3{font:800 35px Manrope;margin-bottom:12px;position:relative}
+.sport-card p{line-height:1.8;max-width:430px;color:#f0f7f7;position:relative}
+.sport-tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0;position:relative}
+.sport-tags span{background:#ffffff25;border:1px solid #ffffff55;padding:7px 12px;border-radius:50px;font-size:12px}
+.sport-card .btn{background:white;color:var(--blue);align-self:flex-start;position:relative}
+.sport-card .btn:hover{background:var(--coral);color:white}
+.training-details{display:grid;grid-template-columns:repeat(2,1fr);gap:25px;margin-top:35px}
+.detail-box{background:white;padding:28px;border-radius:20px;box-shadow:0 10px 30px #18313a08}
+.detail-box h3{font:800 20px Manrope;color:var(--blue);margin-bottom:15px}
+.detail-box ul{list-style:none}.detail-box li{padding:9px 0;color:#647b80;font-size:14px}
+.detail-box li:before{content:"✓";color:var(--green);font-weight:900;margin-right:10px}
+.about{background:#e9f1ed}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-art{min-height:400px;border-radius:30px;background:radial-gradient(circle at 35% 25%,#e4f5eb,#a8ccc1);display:grid;place-items:center;font-size:130px;box-shadow:inset 12px 14px 30px #fff8,18px 25px 45px #18313a18;transform:perspective(900px) rotateY(8deg) rotateX(3deg);text-shadow:12px 18px 15px #164e6330}
+.about-copy h2{font:800 43px/1.1 Manrope;color:var(--blue);margin-bottom:20px}
+.about-copy p{color:#61777b;line-height:1.9;margin-bottom:20px}
+.about-copy li{list-style:none;margin:13px 0;font-weight:700}.about-copy li:before{content:"✓";color:var(--coral);margin-right:12px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.price-card{background:white;padding:32px 27px;border-radius:23px;border:1px solid #e9e3d9;box-shadow:0 12px 30px #18313a08;transition:.3s}
+.price-card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.price-card.featured{background:linear-gradient(145deg,#164e63,#102f3a);color:white;transform:translateY(-10px);box-shadow:0 22px 45px #164e6335}
+.price-card.featured:hover{transform:translateY(-17px)}
+.price-card h3{font:800 22px Manrope}.price{font:800 42px Manrope;margin:20px 0}.price span{font-size:13px;opacity:.65}
+.price-card p{font-size:14px;opacity:.7}.price-card ul{list-style:none;margin:25px 0}
+.price-card li{padding:10px 0;border-bottom:1px solid #8882;font-size:14px}
+.price-card .btn{width:100%;text-align:center}
+.bmi{background:var(--ocean)}
+.bmi-box{max-width:650px;margin:auto;background:white;padding:38px;border-radius:25px;box-shadow:var(--shadow)}
+.bmi-box h2{font:800 32px Manrope;color:var(--blue);margin-bottom:10px}
+.bmi-box>p{color:#71848a;margin-bottom:25px}
+.bmi-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bmi-fields label{font-size:13px;font-weight:700}
+.bmi-fields input{width:100%;padding:14px;margin-top:8px;border:1px solid #dce4e4;border-radius:12px;font:inherit}
+.bmi-box button{width:100%;margin-top:22px}#bmi-result{text-align:center;margin-top:20px;font-weight:800;color:var(--blue)}
+.cta{background:linear-gradient(120deg,#ff705e,#f58e70);color:white;text-align:center;padding:80px 20px}
+.cta h2{font:800 clamp(32px,5vw,52px) Manrope;margin-bottom:15px}.cta p{margin-bottom:25px}.cta .btn{background:var(--blue)}
+footer{background:#123946;color:white;padding:50px 5% 25px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px;margin-bottom:40px}
+footer h3{font:800 20px Manrope;margin-bottom:15px}
+footer p,footer a{display:block;color:#b9d0d3;font-size:14px;line-height:2}
+footer a:hover{color:var(--coral)}
+.copyright{text-align:center;border-top:1px solid #ffffff25;padding-top:22px;font-size:12px;color:#91afb3}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:850px){
+ .nav-links{display:none;position:absolute;top:70px;left:0;width:100%;padding:25px;background:var(--sand);flex-direction:column;align-items:flex-start}
+ .nav-links.open{display:flex}.menu-toggle{display:block}.nav-btn{display:none}
+ .hero{min-height:820px;align-items:flex-start}.hero-content{width:100%;padding:65px 0 0}
+ .hero-scene{width:100%;height:390px;right:0;top:auto;bottom:0;transform:none;scale:.85;transform-origin:bottom center}
+ .programs,.pricing-grid{grid-template-columns:1fr}.sports-grid,.about-grid{grid-template-columns:1fr}
+ .price-card.featured{transform:none}.price-card.featured:hover{transform:translateY(-7px)}
+ .stats-grid{grid-template-columns:repeat(2,1fr);row-gap:25px}
+ .about-art{min-height:300px}
+}
+@media(max-width:520px){
+ h1{letter-spacing:-3px}section{padding:65px 0}
+ .sport-card{min-height:390px;padding:25px}.sport-card h3{font-size:28px}
+ .training-details,.bmi-fields,.footer-grid{grid-template-columns:1fr}
+ .bmi-box{padding:25px}.hero-scene{scale:.72;right:-8%;bottom:-10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+}
+
+/* PREMIUM NIGHT MODE REDESIGN */
+:root{
+  --coral:#ff6b35;--blue:#142b3a;--deep:#07131d;--ocean:#152b38;
+  --sand:#0a151e;--ink:#f2f5f6;--green:#70c69a;--gold:#f4bd4f;
+  --shadow:0 24px 70px rgba(0,0,0,.42);
+}
+body{background:#0a151e;color:#f2f5f6}
+nav{background:rgba(7,19,29,.88);border-bottom:1px solid #ffffff12}
+.logo{color:#f7f8f8}
+.nav-links a{color:#d9e2e5}
+.nav-links a:hover{color:#ff6b35}
+.menu-toggle{color:#fff}
+.nav-links.open{background:#0b1923}
+.hero{
+ background:radial-gradient(ellipse at 78% 43%,#1e4654 0,#102a38 35%,#08151e 76%);
+}
+.hero:before{background:#1c4652;opacity:.72}
+.hero:after{border-color:#ffffff22}
+.hero-content p{color:#c1d0d5}
+.eyebrow{color:#ff8054}
+.hero-scene .scene-glow{background:#ff6b35;opacity:.23}
+.orbit{border-color:#ffffff32}
+.floating-label{background:#122633df;color:#f5f7f8;border-color:#ffffff24}
+.stats{background:#ff6b35;color:#07131d}
+.stat small{color:#172b35}
+.program-card,.detail-box,.bmi-box,.price-card{
+ background:linear-gradient(145deg,#172b37,#0e1d27);
+ border:1px solid #ffffff12;color:#f2f5f6;
+}
+.program-card p,.detail-box li,.bmi-box>p{color:#aebfc5}
+.program-icon{background:linear-gradient(145deg,#284653,#142b38);box-shadow:7px 8px 0 #0003}
+.learn{color:#ff8054}
+.sports,.about{background:#101f29}
+.section-heading h2,.detail-box h3,.bmi-box h2,.about-copy h2{color:#f3f6f7}
+.section-heading p,.about-copy p{color:#aebfc5}
+.swimming{background:linear-gradient(180deg,#071d2b70,#071b2aee),radial-gradient(circle at 75% 25%,#4b9aaa,#12394a 70%)}
+.cricket{background:linear-gradient(180deg,#183b2c70,#10291fee),radial-gradient(circle at 75% 25%,#7fae61,#1c4934 70%)}
+.about-art{background:radial-gradient(circle at 35% 25%,#365b5b,#152e38);box-shadow:inset 12px 14px 30px #ffffff0c,18px 25px 45px #0005}
+.price-card.featured{background:linear-gradient(145deg,#ff7847,#d94b25);color:#fff;border-color:#ff9b76}
+.price-card.featured .btn{background:#091923;color:#fff}
+.price-card .btn{background:#ff6b35}
+.price-card .btn:hover{background:#f18a5e}
+.bmi{background:radial-gradient(ellipse at 50% 20%,#1a3a49,#0b1923 75%)}
+.bmi-fields input{background:#0b1923;color:#fff;border-color:#ffffff25}
+.bmi-fields input::placeholder{color:#78909a}
+#bmi-result{color:#ff9a72}
+.cta{background:linear-gradient(120deg,#ff6b35,#d94b25)}
+.cta .btn{background:#081720;color:#fff}
+footer{background:#050e14}
+footer p,footer a{color:#a8bbc2}
+.copyright{border-color:#ffffff18;color:#78909a}
+.price-card li{border-color:#ffffff19}
+.sport-tags span{background:#ffffff18;border-color:#ffffff40}
+@media(max-width:850px){
+ .nav-links.open{background:#0b1923}
+}
+
+</style>
+</head>
+<body>
+<nav>
+ <a href="#" class="logo">COASTLINE<span>.</span></a>
+ <div class="nav-links" id="navLinks">
+  <a href="#programs">Gym</a><a href="#sports">Swimming</a><a href="#sports">Cricket</a>
+  <a href="#about">About</a><a href="#pricing">Membership</a><a href="#bmi">BMI</a>
+ </div>
+ <a href="#pricing" class="nav-btn">Join Now ↗</a>
+ <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+</nav>
+
+<header class="hero">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">Fitness • Swimming • Cricket</div>
+   <h1>Train hard.<br>Play big.<br><span>Live well.</span></h1>
+   <p>One destination for complete fitness. Build strength in the gym, find your flow in the pool, and develop your cricket skills with expert coaching.</p>
+   <a href="#sports" class="btn">Explore Sports & Training ↗</a>
+  </div>
+ </div>
+ <div class="hero-scene" aria-label="Decorative three-dimensional trophy illustration">
+  <div class="scene-glow"></div><div class="orbit"></div>
+  <div class="hero-bubble bubble-a"></div><div class="hero-bubble bubble-b"></div>
+  <div class="trophy">
+   <div class="trophy-handle left"></div><div class="trophy-handle right"></div>
+   <div class="trophy-cup"></div><div class="trophy-stem"></div><div class="trophy-base"></div>
+  </div>
+  <div class="floating-label label-one">✦ YOUR NEXT LEVEL</div>
+  <div class="floating-label label-two">🏆 STRONGER EVERY DAY</div>
+ </div>
+</header>
+
+<div class="stats"><div class="container stats-grid">
+ <div class="stat"><strong>3</strong><small>Training zones</small></div>
+ <div class="stat"><strong>35+</strong><small>Expert coaches</small></div>
+ <div class="stat"><strong>40+</strong><small>Weekly sessions</small></div>
+ <div class="stat"><strong>2.5K</strong><small>Happy members</small></div>
+</div></div>
+
+<section id="programs"><div class="container">
+ <div class="section-heading reveal"><div class="eyebrow">Gym and fitness</div><h2>Build your best self.</h2><p>Choose your training style and make every session count.</p></div>
+ <div class="programs">
+  <article class="program-card reveal"><div class="program-icon">🏋️</div><h3>Strength Training</h3><p>Build muscle, improve strength and develop confidence with structured gym workouts.</p><a class="learn" href="#pricing">EXPLORE PROGRAM ↗</a></article>
+  <article class="program-card reveal"><div class="program-icon">🏃</div><h3>Cardio Fitness</h3><p>Improve endurance, heart health and energy with dynamic cardio sessions.</p><a class="learn" href="#pricing">EXPLORE PROGRAM ↗</a></article>
+  <article class="program-card reveal"><div class="program-icon">🧘</div><h3>Yoga & Mobility</h3><p>Develop flexibility, balance and recovery with guided movement classes.</p><a class="learn" href="#pricing">EXPLORE PROGRAM ↗</a></article>
+ </div>
+</div></section>
+
+<section class="sports" id="sports"><div class="container">
+ <div class="section-heading reveal"><div class="eyebrow">More ways to move</div><h2>Get in the game.</h2><p>Learn new skills, improve your performance and enjoy sport at every level.</p></div>
+ <div class="sports-grid">
+  <article class="sport-card swimming reveal"><h3>Swimming Pool Training</h3><p>From first strokes to advanced swimming technique, improve your water confidence, fitness and endurance with guided sessions.</p><div class="sport-tags"><span>Swimming Lessons</span><span>Stroke Technique</span><span>Aqua Fitness</span><span>Endurance</span></div><a class="btn" href="mailto:hello@coastline.example?subject=Swimming%20Training">Book Swimming Training ↗</a></article>
+  <article class="sport-card cricket reveal"><h3>Cricket Training Academy</h3><p>Develop your cricket skills with focused coaching, practice drills and match preparation for beginners and experienced players.</p><div class="sport-tags"><span>Batting</span><span>Bowling</span><span>Fielding</span><span>Match Practice</span></div><a class="btn" href="mailto:hello@coastline.example?subject=Cricket%20Training">Join Cricket Training ↗</a></article>
+ </div>
+ <div class="training-details">
+  <div class="detail-box reveal"><h3>🏊 Swimming Programs</h3><ul><li>Beginner swimming lessons</li><li>Children's swimming coaching</li><li>Freestyle and backstroke technique</li><li>Advanced swimming and endurance</li><li>Water confidence and aqua fitness</li></ul></div>
+  <div class="detail-box reveal"><h3>🏏 Cricket Programs</h3><ul><li>Beginner cricket coaching</li><li>Batting technique and net practice</li><li>Fast bowling and spin bowling</li><li>Fielding and catching drills</li><li>Team practice and match preparation</li></ul></div>
+ </div>
+</div></section>
+
+<section class="about" id="about"><div class="container about-grid">
+ <div class="about-art reveal">🏆🏊🏏</div>
+ <div class="about-copy reveal"><div class="eyebrow">Our philosophy</div><h2>One club. Many ways to grow.</h2><p>Coastline Athletics brings gym fitness, swimming and cricket together in one active community. Whether you want to get stronger, learn to swim or improve your game, we're here to help you progress.</p><ul><li>Supportive and experienced coaches</li><li>Programs for different skill levels</li><li>Fitness and sports development</li><li>A welcoming training community</li></ul></div>
+</div></section>
+
+<section id="pricing"><div class="container">
+ <div class="section-heading reveal"><div class="eyebrow">Membership plans</div><h2>Choose your adventure.</h2><p>Sample plans — customize prices and included activities for your club.</p></div>
+ <div class="pricing-grid">
+  <article class="price-card reveal"><h3>Fitness</h3><p>Your everyday gym membership.</p><div class="price">$29<span> / month</span></div><ul><li>✓ Gym access</li><li>✓ Strength equipment</li><li>✓ Cardio zone</li><li>✓ Fitness orientation</li></ul><a class="btn" href="mailto:hello@coastline.example?subject=Fitness%20Membership">Choose Fitness</a></article>
+  <article class="price-card featured reveal"><h3>Sports Plus</h3><p>Gym and selected sports sessions.</p><div class="price">$59<span> / month</span></div><ul><li>✓ Everything in Fitness</li><li>✓ Selected swimming sessions</li><li>✓ Selected cricket sessions</li><li>✓ Group fitness classes</li></ul><a class="btn" href="mailto:hello@coastline.example?subject=Sports%20Plus%20Membership">Choose Sports Plus</a></article>
+  <article class="price-card reveal"><h3>All Access</h3><p>For the complete training experience.</p><div class="price">$89<span> / month</span></div><ul><li>✓ Full gym access</li><li>✓ Swimming program access</li><li>✓ Cricket training access</li><li>✓ Priority class booking</li></ul><a class="btn" href="mailto:hello@coastline.example?subject=All%20Access%20Membership">Choose All Access</a></article>
+ </div>
+</div></section>
+
+<section class="bmi" id="bmi"><div class="container"><div class="bmi-box reveal">
+ <div class="eyebrow">Know your numbers</div><h2>BMI Calculator</h2><p>Enter your weight and height to calculate your body mass index.</p>
+ <div class="bmi-fields"><label>Weight (kg)<input type="number" id="weight" placeholder="e.g. 70" min="1" max="500"></label><label>Height (cm)<input type="number" id="height" placeholder="e.g. 175" min="50" max="250"></label></div>
+ <button class="btn" onclick="calculateBMI()">Calculate BMI</button><div id="bmi-result" aria-live="polite"></div>
+</div></div></section>
+
+<section class="cta"><h2>Ready to make your move?</h2><p>Start your gym, swimming or cricket journey today.</p><a href="mailto:hello@coastline.example" class="btn">Contact Our Team ↗</a></section>
+<footer><div class="container"><div class="footer-grid">
+ <div><h3>COASTLINE<span style="color:#ff705e">.</span></h3><p>Fitness. Swimming. Cricket.<br>One community, endless possibilities.</p></div>
+ <div><h3>Explore</h3><a href="#programs">Gym Training</a><a href="#sports">Swimming</a><a href="#sports">Cricket</a><a href="#pricing">Membership</a></div>
+ <div><h3>Contact</h3><a href="mailto:hello@coastline.example">Email Us</a><a href="#about">About Us</a><a href="#bmi">BMI Calculator</a></div>
+</div><div class="copyright">© 2026 Coastline Athletics. All rights reserved.</div></div></footer>
+
+<script>
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open')}
+document.querySelectorAll('.nav-links a').forEach(link=>link.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+function calculateBMI(){
+ const weight=parseFloat(document.getElementById('weight').value),height=parseFloat(document.getElementById('height').value),result=document.getElementById('bmi-result');
+ if(!weight||!height||weight<=0||height<50||height>250||weight>500){result.textContent='Please enter a valid weight and height.';return}
+ const bmi=weight/((height/100)**2);
+ let category=bmi<18.5?'Below the usual adult range':bmi<25?'Within the usual adult range':bmi<30?'Above the usual adult range':'In the higher adult range';
+ result.textContent=`Your BMI is ${bmi.toFixed(1)} — ${category}.`;
+}
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
